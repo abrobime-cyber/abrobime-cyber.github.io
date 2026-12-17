@@ -1,0 +1,15 @@
+[
+ {
+  "name": "ক্যালকুলেটর অ্যাপ",
+  "desc": "অল ইন ওয়ান ক্যালকুলেটর এনি ক্যালকুলেশন এনিটাইম",
+  "version": "৫.১",
+  "platform": "Android",
+  "files": [
+   {
+    "label": "app-debug.apk",
+    "url": "files/app-debug.apk",
+    "size": "3.7 MB"
+   }
+  ]
+ }
+]
