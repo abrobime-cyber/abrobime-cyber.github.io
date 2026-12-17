@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আমার দেশ আমার অ্যাপ</title>
+<meta name="claude:search" content="A Bengali-language software portfolio page: a grid of the author's apps, each tile showing platform (Windows or Android), version, size and a direct download button. Visitors can search, filter by platform and copy a direct download link to share on social media. Colour-coded tiles with light and dark themes. The page is titled “আমার দেশ আমার অ্যাপ” (My Country, My App). The owner can add new software from a file picker in a token-protected panel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3f1;--card:#fff;--tx:#14231e;--mu:#5b6b65;--bd:#cfdad5;--btn:#14231e;--btnt:#fff;--ct:#fff;--win:#1f4fd1;--and:#1b8a4b;--oth:#7a3fc4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1613;--card:#18221d;--tx:#e6efea;--mu:#9bb0a7;--bd:#2c3b34;--btn:#e6efea;--btnt:#0f1613;--ct:#0f1613;--win:#7fa0ff;--and:#5fd08c;--oth:#c4a0f5}}
+:root[data-theme="dark"]{--bg:#0f1613;--card:#18221d;--tx:#e6efea;--mu:#9bb0a7;--bd:#2c3b34;--btn:#e6efea;--btnt:#0f1613;--ct:#0f1613;--win:#7fa0ff;--and:#5fd08c;--oth:#c4a0f5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush","Siyam Rupali",system-ui,sans-serif;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:0 0 6px}
+.sub{margin:0 0 22px;color:var(--mu)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+input{flex:1 1 220px;min-width:0;font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:999px;padding:9px 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;color:var(--tx);background:transparent;border:1.5px solid var(--bd);border-radius:999px;padding:7px 16px;cursor:pointer}
+.chip.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{--c:var(--oth);background:var(--card);border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card[data-p="Windows"]{--c:var(--win)}
+.card[data-p="Android"]{--c:var(--and)}
+.band{background:var(--c);color:var(--ct);padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:700}
+.ic{font-size:30px;line-height:1}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{font-size:19px;line-height:1.3;margin:0}
+.ds{margin:0;color:var(--mu)}
+.mt{display:flex;gap:14px;color:var(--mu);font-size:14px}
+.mt:empty{display:none}
+.files{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fn{flex-basis:100%;color:var(--mu);font-size:14px;overflow-wrap:anywhere}
+.btn{font:inherit;font-weight:700;color:var(--btnt);background:var(--btn);border:1.5px solid var(--btn);border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--tx);border-color:var(--bd)}
+.btn.off{background:transparent;color:var(--mu);border:1.5px dashed var(--bd);cursor:default}
+.soon{border-style:dashed;background:transparent;padding:18px 16px;justify-content:center;gap:6px}
+.empty{grid-column:1/-1;color:var(--mu);margin:0}
+.foot{margin-top:28px;text-align:center}
+.lnk{font:inherit;color:var(--mu);background:none;border:0;cursor:pointer;text-decoration:underline}
+.adm{margin-top:16px;background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.adm[hidden],.col[hidden]{display:none}
+.col{display:flex;flex-direction:column;gap:10px}
+.adm h3{margin:0;font-size:18px}
+.adm input{flex:none;width:100%;box-sizing:border-box;border-radius:10px}
+.msg{margin:0;color:var(--mu);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--and);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>আমার দেশ আমার অ্যাপ</h1><p class="sub">পছন্দের সফটওয়্যারটি বেছে নিয়ে সরাসরি ডাউনলোড করুন।</p></header>
+<div class="bar"><input id="q" type="search" placeholder="সফটওয়্যার খুঁজুন…" aria-label="সফটওয়্যার খুঁজুন"><div id="chips" class="chips"></div></div>
+<section id="grid" class="grid" aria-live="polite"></section>
+<div class="foot"><button class="lnk" id="admBtn" type="button">🔒 অ্যাডমিন</button></div>
+<section id="adm" class="adm" hidden>
+<h3>নতুন সফটওয়্যার আপলোড</h3>
+<div id="tokBox" class="col"><input id="tok" type="password" placeholder="GitHub টোকেন (একবারই দিতে হবে)" autocomplete="off"><button class="btn" id="tokSave" type="button">টোকেন সংরক্ষণ করুন</button></div>
+<div id="upBox" class="col" hidden>
+<input id="fn" placeholder="সফটওয়্যারের নাম">
+<input id="fd" placeholder="ছোট বিবরণ">
+<input id="fv" placeholder="সংস্করণ (যেমন 1.0)">
+<input id="ff" type="file">
+<button class="btn" id="go" type="button">⬆ আপলোড করুন</button>
+<button class="lnk" id="tokDel" type="button">টোকেন মুছুন</button>
+</div>
+<p class="msg" id="msg" role="status"></p>
+</section>
+</main>
+<script>
+// HOW THE LIST IS BUILT
+// On GitHub Pages, every published Release of this repository becomes a card automatically:
+//   release title = software name, first line of the description = short text, attached files = download buttons.
+// APPS = optional manual entries (e.g. files kept elsewhere): { name, icon, platform, version, size, url, desc }
+// GH = optional override when the site is not on github.io: { user: "name", repo: "repo" }
+const GH={user:"",repo:""};
+const APPS=[];
+const DEMO=[
+ {name:"ProStream Downloader",platform:"Windows",version:"",size:"",url:"",desc:"কম্পিউটারের জন্য ভিডিও ডাউনলোডার।"},
+ {name:"ProStream Android",platform:"Android",version:"",size:"",url:"",desc:"অ্যান্ড্রয়েড ফোনের জন্য ভিডিও ডাউনলোডার।"}
+];
+if(!GH.user&&location.hostname.endsWith(".github.io")){const s=location.pathname.split("/")[1]||"";GH.user=location.hostname.split(".")[0];GH.repo=s&&!s.includes(".")?s:location.hostname}
+const $=s=>document.querySelector(s);let LIST=[],plat="",q="",err="";
+const direct=u=>{const m=u.match(/drive\.google\.com\/file\/d\/([^\/?#]+)/)||u.match(/drive\.google\.com\/open\?id=([^&#]+)/);return m?"https://drive.google.com/uc?export=download&id="+m[1]:u};
+const norm=a=>a.files?a:{...a,files:a.url?[{url:a.url,size:a.size||"",label:""}]:[]};
+const ext=n=>n.split(".").pop().toLowerCase();
+const PL={apk:"Android",exe:"Windows",msi:"Windows",zip:"Windows",rar:"Windows","7z":"Windows"};
+const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+async function copy(t,b){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const i=document.createElement("textarea");i.value=t;document.body.append(i);i.select();try{ok=document.execCommand("copy")}catch(_){}i.remove()}const o=b.textContent;b.textContent=ok?"✓ কপি হয়েছে":"✗ কপি হয়নি";setTimeout(()=>b.textContent=o,1500)}
+function fromRel(r){const A=r.assets||[];if(!A.length)return null;
+ const t=(r.body||"").split(/\r?\n/).map(s=>s.replace(/[#*`>_\[\]]/g,"").trim()).find(Boolean)||"";
+ return{name:r.name||r.tag_name,desc:t.slice(0,140),platform:PL[ext(A[0].name)]||"অন্যান্য",version:r.tag_name,files:A.map(a=>({label:a.name,url:a.browser_download_url,size:fmt(a.size)}))}}
+async function releases(){
+ const k="rel:"+GH.user+"/"+GH.repo;
+ try{const c=JSON.parse(sessionStorage.getItem(k));if(c&&Date.now()-c.t<3e5)return c.d}catch(e){}
+ const r=await fetch("https://api.github.com/repos/"+GH.user+"/"+GH.repo+"/releases?per_page=100");
+ if(!r.ok)throw new Error(r.status);
+ const d=(await r.json()).map(fromRel).filter(Boolean);
+ try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}
+ return d}
+function card(a){
+ const fs=a.files,c=el("article","card");c.dataset.p=a.platform||"";
+ const h=el("div","band");h.append(el("span","ic",a.icon||{Android:"📱",Windows:"💻"}[a.platform]||"📦"),el("span","",a.platform||""));
+ const b=el("div","body");b.append(el("h2","",a.name),el("p","ds",a.desc||""));
+ const m=el("div","mt");if(a.version&&a.version!==a.name)m.append(el("span","",a.version));if(fs.length==1&&fs[0].size)m.append(el("span","",fs[0].size));b.append(m);
+ const w=el("div","files");
+ if(!fs.length){const r=el("div","row");r.append(el("span","btn off","শীঘ্রই আসছে"));w.append(r)}
+ fs.forEach(f=>{const d=new URL(direct(f.url),location.href).href,r=el("div","row");
+  if(fs.length>1)r.append(el("span","fn",f.label+(f.size?" ("+f.size+")":"")));
+  const l=el("a","btn","⬇ ডাউনলোড");l.href=d;l.target="_blank";l.rel="noopener";if(d.startsWith(location.origin+"/"))l.download="";
+  const k=el("button","btn ghost","🔗 লিঙ্ক কপি");k.onclick=()=>copy(d,k);r.append(l,k);w.append(r)});
+ b.append(w);c.append(h,b);return c}
+function draw(){
+ const g=$("#grid");g.replaceChildren();
+ if(err)g.append(el("p","empty",err));
+ const l=LIST.filter(a=>(!plat||a.platform===plat)&&(a.name+" "+(a.desc||"")).toLowerCase().includes(q));
+ l.forEach(a=>g.append(card(a)));
+ if(!plat&&!q){const s=el("article","card soon");s.append(el("h2","","আরও সফটওয়্যার আসছে…"),el("p","ds","নতুন কিছু তৈরি হলেই এখানে যোগ হবে।"));g.append(s)}
+ else if(!l.length)g.append(el("p","empty","কিছু পাওয়া যায়নি।"))}
+function chipsDraw(){const c=$("#chips");c.replaceChildren();plat="";
+ ["",...new Set(LIST.map(a=>a.platform).filter(Boolean))].forEach(p=>{
+  const b=el("button","chip"+(p===plat?" on":""),p||"সব");
+  b.onclick=()=>{plat=p;[...c.children].forEach(x=>x.classList.toggle("on",x===b));draw()};c.append(b)})}
+async function init(){
+ $("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+ if(GH.user){$("#grid").append(el("p","empty","লোড হচ্ছে…"));
+  const M=await manifest();try{LIST=M.concat(await releases(),APPS)}catch(e){LIST=M.concat(APPS);err="তালিকা লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।"}}
+ else LIST=APPS.length?APPS:DEMO;
+ LIST=LIST.map(norm);chipsDraw();draw()}
+// ADMIN UPLOAD: files go to files/ and the list to apps.json in this repository (needs a fine-grained token with Contents: Read and write).
+const MAXB=50*1048576,TK="gh_token";
+const say=t=>{$("#msg").textContent=t};
+const tok=()=>{try{return localStorage.getItem(TK)||""}catch(e){return""}};
+const b64=s=>{let t="";new TextEncoder().encode(s).forEach(x=>t+=String.fromCharCode(x));return btoa(t)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const fileB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+const gh=(path,opt)=>fetch("https://api.github.com/repos/"+GH.user+"/"+GH.repo+"/contents/"+path,{...opt,headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json","Content-Type":"application/json"}});
+async function manifest(){try{const r=await fetch("apps.json",{cache:"no-store"});return r.ok?await r.json():[]}catch(e){return[]}}
+function admView(){const t=tok();$("#tokBox").hidden=!!t;$("#upBox").hidden=!t}
+$("#admBtn").onclick=()=>{const a=$("#adm");a.hidden=!a.hidden;admView()};
+$("#tokSave").onclick=()=>{const v=$("#tok").value.trim();if(!v)return;try{localStorage.setItem(TK,v)}catch(e){say("টোকেন সংরক্ষণ করা যায়নি।");return}$("#tok").value="";admView();say("টোকেন সংরক্ষিত হয়েছে।")};
+$("#tokDel").onclick=()=>{try{localStorage.removeItem(TK)}catch(e){}admView();say("টোকেন মুছে ফেলা হয়েছে।")};
+$("#go").onclick=async()=>{
+ const f=$("#ff").files[0],name=$("#fn").value.trim(),btn=$("#go");
+ if(!GH.user)return say("এই সুবিধা GitHub Pages-এ চালু সাইটে কাজ করে।");
+ if(!name||!f)return say("নাম লিখুন আর ফাইল বেছে নিন।");
+ if(f.size>MAXB)return say("ফাইল ৫০ MB-এর বেশি। বড় ফাইল GitHub Releases-এ দিন, সাইটে নিজে থেকে আসবে।");
+ btn.disabled=true;
+ try{
+  say("ফাইল আপলোড হচ্ছে… একটু অপেক্ষা করুন।");
+  const x=f.name.includes(".")?ext(f.name):"bin",base=f.name.replace(/\.[^.]*$/,"").replace(/[^A-Za-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"")||"file";
+  const c=await fileB64(f);let path="",res;
+  for(let i=0;i<2;i++){path="files/"+base+(i?"-"+Date.now().toString(36):"")+"."+x;
+   res=await gh(path,{method:"PUT",body:JSON.stringify({message:"Add "+path,content:c})});
+   if(res.status!==422)break}
+  if(!res.ok)throw new Error(res.status);
+  say("তালিকা আপডেট হচ্ছে…");
+  const item={name,desc:$("#fd").value.trim(),version:$("#fv").value.trim(),platform:PL[x]||"অন্যান্য",files:[{label:f.name,url:path,size:fmt(f.size)}]};
+  let arr=[],sha;const g=await gh("apps.json",{method:"GET"});
+  if(g.ok){const j=await g.json();sha=j.sha;arr=JSON.parse(unb64(j.content))}else if(g.status!==404)throw new Error(g.status);
+  arr.unshift(item);
+  const p=await gh("apps.json",{method:"PUT",body:JSON.stringify({message:"Add "+name,content:b64(JSON.stringify(arr,null,1)),sha})});
+  if(!p.ok)throw new Error(p.status);
+  LIST.unshift(norm(item));chipsDraw();draw();
+  ["#fn","#fd","#fv","#ff"].forEach(k=>{$(k).value=""});
+  say("✓ আপলোড হয়েছে। GitHub সাইটটা প্রকাশ করতে একটু সময় নেয়, তাই লিঙ্ক চালু হতে কিছুক্ষণ লাগতে পারে।");
+ }catch(e){say("আপলোড হয়নি (কোড "+e.message+")। টোকেনের অনুমতি (Contents: Read and write) আর ইন্টারনেট দেখুন।")}
+ btn.disabled=false};
+init();
+</script>
+</body>
+</html>
